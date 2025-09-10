@@ -14,6 +14,9 @@ N = len(x)              # number of points
 k = 2*np.pi * np.fft.fftfreq(N, d=dx)
 dt = 0.01               # time step
 
+#only 2 things to note in this one that are different from the gaussian, 
+#the equation for Psi adds the value x0 so that the wave starts from the other side
+#I is negative so that the momentum goes in the opposite direction
 Psi1 = np.exp(-(x + x0)**2 / (2 * sigma**2)) * np.exp(1j * k0 * x)   # starts left, moves right
 Psi2 = np.exp(-(x - x0)**2 / (2 * sigma**2)) * np.exp(-1j * k0 * x)  # starts right, moves left
 
@@ -27,7 +30,7 @@ norm2 = np.trapz(np.abs(Psi2)**2, x)
 
 Psi2 = Psi2 / np.sqrt(norm2)
 
-Psi_n = Psi1 + Psi2
+Psi_n = Psi1 + Psi2 # This is the wave property of superposition which made simulating the collsion easier
 
 norm = np.trapz(np.abs(Psi_n)**2, x)
 
@@ -66,5 +69,6 @@ def update(frame):
     
 ax.plot(x, V_x / barrier_height * 1.5, color='green', linestyle=':', label='Barrier')
 ani = matplotlib.animation.FuncAnimation(fx, update, frames=200, init_func= boundarys, blit=True)
+
 
 plt.show()
