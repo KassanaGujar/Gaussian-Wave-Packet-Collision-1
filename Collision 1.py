@@ -22,17 +22,17 @@ Psi2 = np.exp(-(x - x0)**2 / (2 * sigma**2)) * np.exp(-1j * k0 * x)  # starts ri
 
 
 
-norm1 = np.trapz(np.abs(Psi1)**2, x)
+norm1 = np.trapezoid(np.abs(Psi1)**2, x)
 
 Psi1 = Psi1 / np.sqrt(norm1)
 
-norm2 = np.trapz(np.abs(Psi2)**2, x)
+norm2 = np.trapezoid(np.abs(Psi2)**2, x)
 
 Psi2 = Psi2 / np.sqrt(norm2)
 
 Psi_n = Psi1 + Psi2 # This is the wave property of superposition which made simulating the collsion easier
 
-norm = np.trapz(np.abs(Psi_n)**2, x)
+norm = np.trapezoid(np.abs(Psi_n)**2, x)
 
 Psi_new = Psi_n.copy()
 
